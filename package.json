@@ -12,15 +12,15 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@netlify/nuxt": "^0.3.6",
+    "@netlify/nuxt": "^1.0.1",
     "@nuxt/content": "^3.14.0",
     "@nuxt/image": "^2.0.0",
-    "@nuxt/ui": "^4.8.0",
+    "@nuxt/ui": "^4.11.3",
     "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/robots": "^6.0.9",
     "@nuxtjs/sitemap": "^8.2.1",
     "better-sqlite3": "^12.10.0",
-    "nuxt": "^4.4.6",
+    "nuxt": "^4.6.1",
     "nuxt-studio": "^1.7.0",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
@@ -29,6 +29,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/node": "^22.20.5",
     "nuxt-component-meta": "^0.17.2",
     "vitest": "^4.1.10",
     "vue-tsc": "^3.3.8"
@@ -39,6 +40,7 @@
     "brace-expansion": "^5.0.9",
     "@opentelemetry/core": "^2.9.0",
     "fast-uri": "^3.1.5",
-    "js-yaml": "^4.3.1"
+    "js-yaml@^4": "^4.3.2",
+    "@nuxtjs/mdc": "^0.23.2"
   }
 }
