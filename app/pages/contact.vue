@@ -42,7 +42,7 @@ const labelClass = "block text-sm font-semibold text-paper-700";
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <h1
-      class="font-display text-3xl font-bold tracking-tight text-paper-900 sm:text-4xl"
+      class="font-display text-3xl font-bold text-paper-900"
     >
       Contact
     </h1>
@@ -50,7 +50,7 @@ const labelClass = "block text-sm font-semibold text-paper-700";
     <section aria-labelledby="get-in-touch" class="mt-8 max-w-reading">
       <h2
         id="get-in-touch"
-        class="font-display text-2xl font-semibold tracking-tight text-paper-900"
+        class="font-display text-2xl font-bold text-paper-900"
       >
         Get in touch
       </h2>
@@ -63,7 +63,7 @@ const labelClass = "block text-sm font-semibold text-paper-700";
         class="mt-6 border-2 border-paper-900 p-5"
         role="status"
       >
-        <h3 class="font-display text-xl font-semibold text-paper-900">
+        <h3 class="font-display text-xl font-bold leading-[1.15] text-paper-900">
           Thanks, your message is on its way.
         </h3>
         <div class="prose dark:prose-invert mt-1 text-base text-paper-700">

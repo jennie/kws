@@ -11,7 +11,7 @@ function goTo(path: string) {
     <section class="mx-auto max-w-3xl px-6 py-20 text-center lg:py-28">
       <p class="kws-eyebrow">Error {{ error?.statusCode || 404 }}</p>
       <h1
-        class="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold leading-[1.1] tracking-tight text-paper-900 lg:text-5xl"
+        class="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold text-paper-900"
       >
         We couldn't find that page.
       </h1>

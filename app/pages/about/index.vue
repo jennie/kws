@@ -14,7 +14,7 @@ useSeoMeta({
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <AboutSubNav />
-    <article v-if="page" class="prose dark:prose-invert max-w-reading [&_h1]:text-3xl sm:[&_h1]:text-4xl">
+    <article v-if="page" class="prose dark:prose-invert text-base max-w-reading [&_h1]:text-3xl">
       <ContentRenderer :value="page" />
     </article>
     <p v-else>Page not found.</p>

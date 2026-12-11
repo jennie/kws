@@ -48,14 +48,14 @@ useHead({
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <header class="max-w-reading">
-      <h1 class="font-display text-3xl font-bold tracking-tight text-paper-900 sm:text-4xl">
+      <h1 class="font-display text-3xl font-bold text-paper-900">
         {{ page?.title ?? 'Learning & community engagement' }}
       </h1>
     </header>
 
     <article
       v-if="page"
-      class="prose dark:prose-invert mt-6 max-w-reading [&_h2]:text-2xl sm:[&_h2]:text-3xl"
+      class="prose dark:prose-invert text-base mt-6 max-w-reading [&_h2]:text-2xl"
     >
       <ContentRenderer :value="page" />
     </article>
@@ -63,7 +63,7 @@ useHead({
     <section aria-labelledby="upcoming-events" class="mt-12 max-w-4xl lg:mt-16">
       <h2
         id="upcoming-events"
-        class="mb-8 border-b-2 border-paper-900 pb-3 font-display text-2xl font-semibold tracking-tight text-paper-900 lg:text-3xl"
+        class="mb-8 border-b-2 border-paper-900 pb-3 font-display text-2xl font-bold text-paper-900"
       >
         Upcoming events
       </h2>
@@ -102,7 +102,7 @@ useHead({
               }}<span v-if="event.time"> · {{ timeOf(eventDateTime(event)) }}</span>
             </p>
             <h3
-              class="mt-2 font-display text-xl font-semibold tracking-tight text-paper-900 lg:text-2xl"
+              class="mt-2 font-display text-xl font-bold leading-[1.15] text-paper-900"
             >
               {{ event.title }}
             </h3>
@@ -135,7 +135,7 @@ useHead({
     >
       <h2
         id="past-events"
-        class="mb-6 border-b border-paper-300 pb-3 font-display text-xl font-semibold tracking-tight text-paper-800 lg:text-2xl"
+        class="mb-6 border-b border-paper-300 pb-3 font-display text-2xl font-bold text-paper-800"
       >
         Past events
       </h2>
@@ -147,7 +147,7 @@ useHead({
           class="border-t border-paper-200 pt-6 first:border-t-0 first:pt-0"
         >
           <p class="text-base text-paper-600">{{ longDate(eventDateTime(event)) }}</p>
-          <h3 class="mt-1 font-display text-lg font-semibold tracking-tight text-paper-900">
+          <h3 class="mt-1 font-display text-lg font-bold text-paper-900">
             {{ event.title }}
           </h3>
           <p class="mt-1 text-base text-paper-700">{{ event.location }}</p>

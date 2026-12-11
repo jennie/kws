@@ -2,8 +2,13 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-display: "Archivo", "Helvetica Neue", system-ui, -apple-system, sans-serif;
-  --font-sans: "Archivo", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  /* Gill Sans is a licensed face with no hosted web version: it renders where
+     the reader's system has it (macOS, iOS, Windows with Office) and falls
+     back to Archivo, which the site loads, everywhere else. EB Garamond is for
+     the title styles only (.kws-title, .kws-title-sm). */
+  --font-display: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Archivo", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Archivo", "Helvetica Neue", system-ui, sans-serif;
+  --font-serif: "EB Garamond", Garamond, Georgia, serif;
 
   --text-xs: 1rem;
   --text-xs--line-height: 1.5;
@@ -93,7 +98,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     color: var(--color-paper-900);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
 
@@ -157,6 +162,37 @@
 }
 .kws-skip-link:focus-visible {
   transform: translateY(0);
+}
+
+/* Title styles. Concert titles and series titles are EB Garamond bold italic
+   in capitals; the subtitle is the sans in bold capitals, for taglines and for
+   naming guest artists. Capitals are set here, not typed, so the markup and
+   the accessible name keep their own case. */
+.kws-title,
+.kws-title-sm {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--color-paper-900);
+}
+.kws-title {
+  font-size: var(--text-4xl);
+  line-height: 1.08;
+}
+.kws-title-sm {
+  font-size: var(--text-2xl);
+  line-height: 1.25;
+}
+.kws-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: uppercase;
 }
 
 /* Micro-labels: meta keys (Date/Venue), section counts, status tags, kickers.

@@ -192,7 +192,7 @@ onMounted(() => {
         class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-6 lg:pt-14"
       >
         <h1
-          class="font-display text-3xl font-bold tracking-tight text-paper-900 lg:text-[3.25rem] lg:leading-none"
+          class="font-display text-3xl font-bold text-paper-900"
         >
           Concerts &amp; events
         </h1>
@@ -242,7 +242,7 @@ onMounted(() => {
           </div>
           <h2
             id="lead-title"
-            class="mb-4 font-display text-3xl font-bold leading-[1.02] tracking-tight text-paper-900 lg:text-[3rem]"
+            class="kws-title mb-4 break-words"
           >
             <NuxtLink :to="nextPath" class="no-underline hover:underline">{{
               next.title
@@ -312,7 +312,7 @@ onMounted(() => {
               class="inline-block py-1 -my-1 text-base no-underline hover:text-paper-900 hover:underline"
               :class="
                 activeSeriesId === group.id
-                  ? 'font-semibold text-paper-900'
+                  ? 'font-bold text-paper-900'
                   : 'font-medium text-paper-700'
               "
             >
@@ -329,7 +329,7 @@ onMounted(() => {
               class="inline-block py-1 -my-1 text-base no-underline hover:text-paper-900 hover:underline"
               :class="
                 activeSeriesId === 'community'
-                  ? 'font-semibold text-paper-900'
+                  ? 'font-bold text-paper-900'
                   : 'font-medium text-paper-700'
               "
             >
@@ -352,7 +352,7 @@ onMounted(() => {
             class="mb-6 flex flex-col gap-1 border-b-2 border-paper-900 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
           >
             <h2
-              class="font-display text-2xl font-semibold tracking-tight text-paper-900 lg:text-3xl"
+              class="kws-title-sm"
             >
               {{ group.series }}
             </h2>
@@ -391,7 +391,7 @@ onMounted(() => {
         class="py-20 text-center lg:py-28"
       >
         <h1
-          class="mx-auto max-w-2xl font-display text-3xl font-bold leading-[1.15] tracking-tight text-paper-900 lg:text-4xl"
+          class="mx-auto max-w-2xl font-display text-3xl font-bold leading-[1.15] text-paper-900"
         >
           The next programme is being prepared.
         </h1>
@@ -436,7 +436,7 @@ onMounted(() => {
         >
           <h2
             id="lce-heading"
-            class="font-display text-2xl font-semibold tracking-tight text-paper-900 lg:text-3xl"
+            class="font-display text-2xl font-bold text-paper-900"
           >
             Learning &amp; community engagement
           </h2>
@@ -465,7 +465,7 @@ onMounted(() => {
             </p>
             <div class="mt-1 min-w-0 sm:mt-0">
               <h3
-                class="font-display text-xl font-semibold tracking-tight text-paper-900"
+                class="font-display text-xl font-bold leading-[1.15] text-paper-900"
               >
                 {{ event.title }}
               </h3>

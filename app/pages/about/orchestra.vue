@@ -21,7 +21,7 @@ useSeoMeta({
     <AboutSubNav />
     <article
       v-if="page"
-      class="prose dark:prose-invert mb-12 max-w-reading [&_h1]:text-3xl sm:[&_h1]:text-4xl"
+      class="prose dark:prose-invert text-base mb-12 max-w-reading [&_h1]:text-3xl"
     >
       <ContentRenderer :value="page" />
     </article>
@@ -29,14 +29,14 @@ useSeoMeta({
     <div v-if="sections.length" class="space-y-12 lg:space-y-16">
       <section v-for="group in sections" :key="group.section">
         <h2
-          class="mb-8 border-b-2 border-paper-900 pb-3 font-display text-2xl font-semibold tracking-tight text-paper-900 lg:text-3xl"
+          class="mb-8 border-b-2 border-paper-900 pb-3 font-display text-2xl font-bold text-paper-900"
         >
           {{ group.section }}
         </h2>
 
         <div class="space-y-10">
           <div v-for="part in group.instruments" :key="part.instrument">
-            <h3 class="mb-5 font-display text-lg font-semibold tracking-tight text-paper-900">
+            <h3 class="mb-5 font-display text-lg font-bold text-paper-900">
               {{ part.instrument }}
             </h3>
             <ul class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">

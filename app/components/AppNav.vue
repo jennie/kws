@@ -43,7 +43,7 @@ watch(() => route.path, () => { open.value = false })
           width="2028"
           height="584"
         >
-        <span class="font-display text-2xl font-semibold leading-none tracking-tight text-paper-900 sm:hidden">KWS</span>
+        <span class="font-display text-2xl font-bold leading-none tracking-[-0.01em] text-paper-900 sm:hidden">KWS</span>
       </NuxtLink>
 
       <!-- Tighter link padding and gap between md and lg. The five labels plus
