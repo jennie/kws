@@ -15,6 +15,13 @@ const { data: allConcerts } = await useAsyncData('concerts-all', () =>
 
 const isTouring = computed(() => (concert.value?.performances?.length ?? 0) > 0)
 
+const longDescriptionParagraphs = computed(() =>
+  (concert.value?.longDescription ?? '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+)
+
 const hero = computed(() => heroImage(concert.value))
 const heroCaption = computed(() => imageCaption(hero.value?.credit))
 
@@ -75,6 +82,32 @@ useHead({
       <p v-if="concert.description" class="mt-6 text-lg leading-relaxed text-paper-800">
         {{ concert.description }}
       </p>
+
+      <!--
+        Ticket CTA above the hero, so it shows on landing without scrolling.
+        Touring concerts have one ticket link per stop, so their button jumps
+        to the Performances list instead of leaving the site.
+      -->
+      <div class="mt-8">
+        <TicketButton
+          v-if="!isTouring"
+          :url="concert.ticketUrl"
+          :provider="concert.ticketProvider"
+          :concert-title="concert.title"
+          size="lg"
+        />
+        <a
+          v-else
+          href="#performances"
+          class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 border-2 border-paper-900 bg-paper-900 px-7 py-3.5 font-sans text-lg font-bold text-paper-50 no-underline transition-colors hover:bg-paper-50 hover:text-paper-900"
+        >
+          Buy tickets
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="m5 12 7 7 7-7" />
+          </svg>
+        </a>
+      </div>
     </div>
 
     <!--
@@ -101,13 +134,16 @@ useHead({
       </figcaption>
     </figure>
 
-    <div v-if="!isTouring" class="mt-8 max-w-reading">
-      <TicketButton :url="concert.ticketUrl" :provider="concert.ticketProvider" :concert-title="concert.title" size="lg" />
+    <!-- Long description: under the concert details, above the performers -->
+    <div v-if="longDescriptionParagraphs.length" class="mt-10 max-w-reading space-y-5 text-lg leading-relaxed text-paper-800">
+      <p v-for="(paragraph, i) in longDescriptionParagraphs" :key="i">
+        {{ paragraph }}
+      </p>
     </div>
 
     <!-- Touring: performances block replaces single date/venue + CTA -->
-    <section v-else class="mt-8 max-w-reading" aria-labelledby="performances">
-      <h2 id="performances" class="font-display text-2xl font-semibold tracking-tight text-paper-900">
+    <section v-if="isTouring" class="mt-10 max-w-reading" aria-labelledby="performances">
+      <h2 id="performances" class="scroll-mt-8 font-display text-2xl font-semibold tracking-tight text-paper-900">
         Performances
       </h2>
       <ul class="mt-4 border-t-2 border-paper-900">

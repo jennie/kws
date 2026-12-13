@@ -15,6 +15,15 @@ export default defineContentConfig({
           credit: z.string().optional()
         })).min(1),
         description: z.string(),
+        // One or two paragraphs about the concert, shown under the hero and
+        // above the performers. Separate from `description`, which stays short
+        // because it is also the search and social preview text. Paragraphs
+        // are split on blank lines.
+        longDescription: z.string().optional().editor({
+          input: 'textarea',
+          label: 'Long description',
+          description: 'One or two paragraphs about the concert. Leave a blank line between paragraphs.'
+        }),
         ticketUrl: z.string().optional(),
         ticketProvider: z.string().optional(),
         series: z.string().optional(),
