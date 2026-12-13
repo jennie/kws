@@ -108,6 +108,17 @@ useHead({
           </svg>
         </a>
       </div>
+
+      <!--
+        Long description: under the concert details and the ticket button,
+        above the hero, which is usually the conductor or a guest artist.
+        The button stays first so it is still visible on landing.
+      -->
+      <div v-if="longDescriptionParagraphs.length" class="mt-10 space-y-5 text-lg leading-relaxed text-paper-800">
+        <p v-for="(paragraph, i) in longDescriptionParagraphs" :key="i">
+          {{ paragraph }}
+        </p>
+      </div>
     </div>
 
     <!--
@@ -133,13 +144,6 @@ useHead({
         {{ heroCaption }}
       </figcaption>
     </figure>
-
-    <!-- Long description: under the concert details, above the performers -->
-    <div v-if="longDescriptionParagraphs.length" class="mt-10 max-w-reading space-y-5 text-lg leading-relaxed text-paper-800">
-      <p v-for="(paragraph, i) in longDescriptionParagraphs" :key="i">
-        {{ paragraph }}
-      </p>
-    </div>
 
     <!-- Touring: performances block replaces single date/venue + CTA -->
     <section v-if="isTouring" class="mt-10 max-w-reading" aria-labelledby="performances">
