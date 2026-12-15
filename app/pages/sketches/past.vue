@@ -45,7 +45,7 @@ const seasons = computed(() => {
       </nav>
       <section v-for="s in seasons" :key="s.label" class="mb-14">
         <div class="mb-6 flex items-baseline justify-between border-b-2 border-paper-900 pb-3">
-          <h2 class="kws-title-sm">{{ s.label }} season</h2>
+          <h2 class="font-display text-2xl font-bold text-paper-900">{{ s.label }} season</h2>
           <span class="kws-eyebrow">{{ s.concerts.length }} concerts</span>
         </div>
         <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

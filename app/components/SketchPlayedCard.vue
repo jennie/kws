@@ -29,7 +29,7 @@ const focus = computed(() => imageFocus(props.image));
         <span v-if="series" class="text-base font-medium text-paper-600">{{ series }}</span>
         <span class="text-base font-medium text-paper-600">Performed</span>
       </div>
-      <h3 class="mb-4 font-display text-xl font-bold leading-[1.15] text-paper-700">{{ title }}</h3>
+      <h3 class="mb-4 font-serif italic uppercase text-xl font-bold leading-[1.15] text-paper-700">{{ title }}</h3>
       <p class="mb-5 text-sm text-paper-700">{{ longDate(date) }}</p>
       <div class="mt-auto border-t border-paper-200 pt-5">
         <NuxtLink :to="slug" class="text-base font-semibold text-paper-900">Photos and programme</NuxtLink>

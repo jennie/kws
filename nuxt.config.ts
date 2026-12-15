@@ -167,8 +167,8 @@ export default defineNuxtConfig({
     display: "swap",
     preload: true,
     families: {
-      Archivo: [400, 500, 600, 700],
-      "EB Garamond": { ital: [700] },
+      Cabin: [400, 500, 600, 700],
+      "EB Garamond": { wght: [600, 700], ital: [700] },
     },
   },
 

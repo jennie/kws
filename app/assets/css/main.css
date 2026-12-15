@@ -2,12 +2,11 @@
 @import "@nuxt/ui";
 
 @theme static {
-  /* Gill Sans is a licensed face with no hosted web version: it renders where
-     the reader's system has it (macOS, iOS, Windows with Office) and falls
-     back to Archivo, which the site loads, everywhere else. EB Garamond is for
-     the title styles only (.kws-title, .kws-title-sm). */
-  --font-display: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Archivo", "Helvetica Neue", system-ui, sans-serif;
-  --font-sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Archivo", "Helvetica Neue", system-ui, sans-serif;
+  /* Brand type from the KWS design guidelines: Cabin stands in for Gill Sans
+     as the body face, EB Garamond sets the headings, and concert and series
+     titles take EB Garamond bold italic capitals (.kws-title, .kws-title-sm). */
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
+  --font-sans: "Cabin", "Gill Sans", "Helvetica Neue", system-ui, sans-serif;
   --font-serif: "EB Garamond", Garamond, Georgia, serif;
 
   --text-xs: 1rem;

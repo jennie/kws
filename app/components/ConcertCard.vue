@@ -100,7 +100,7 @@ onMounted(() => {
         <span :style="`font-size:1rem;line-height:1.4;white-space:nowrap;text-transform:none;letter-spacing:normal;font-weight:${featured ? 600 : 500};color:var(${featured ? '--color-paper-900' : '--color-paper-600'});`">{{ statusLabel }}</span>
       </div>
 
-      <h3 class="mb-4 text-balance font-display text-xl font-bold leading-[1.15] text-paper-900">
+      <h3 class="mb-4 text-balance font-serif italic uppercase text-xl font-bold leading-[1.15] text-paper-900">
         <NuxtLink :to="slug" class="no-underline hover:underline">{{ title }}</NuxtLink>
       </h3>
 

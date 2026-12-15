@@ -161,7 +161,7 @@ const cities = (c: Concert) =>
       <section v-else-if="option !== 'now'" class="mb-10 grid gap-8 border border-paper-900 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:p-12">
         <div>
           <span class="kws-eyebrow kws-eyebrow--ink mb-4 block">{{ seasonLabel }} season</span>
-          <h2 class="kws-title">Thank you for a wonderful season</h2>
+          <h2 class="font-display text-4xl font-bold text-paper-900">Thank you for a wonderful season</h2>
         </div>
         <div>
           <p class="mb-7 max-w-[46ch] text-lg text-paper-600">The {{ seasonStart + 1 }}/{{ String(seasonStart + 2).slice(-2) }} season will be announced here. Join the newsletter to hear about it first.</p>
@@ -224,7 +224,7 @@ const cities = (c: Concert) =>
       <template v-else-if="option === 'list'">
         <section v-if="rest.length" class="pb-14">
           <div class="mb-2 flex flex-col gap-1 border-b-2 border-paper-900 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 class="kws-title-sm">Still to come this season</h2>
+            <h2 class="font-display text-2xl font-bold text-paper-900">Still to come this season</h2>
             <span class="kws-eyebrow sm:whitespace-nowrap">{{ numberWord(rest.length) }} concert{{ rest.length === 1 ? "" : "s" }}</span>
           </div>
           <ul class="divide-y divide-paper-300">
@@ -232,7 +232,7 @@ const cities = (c: Concert) =>
               <p class="text-base font-medium text-paper-800">{{ shortDate((upcomingPerformances(c.performances, now)[0] ?? c).date) }}</p>
               <div>
                 <p class="text-base text-paper-600">{{ c.series }}<template v-if="c.performances?.length"> · {{ c.performances.length }} performances</template></p>
-                <h3 class="font-display text-xl font-bold leading-[1.15] text-paper-900">{{ c.title }}</h3>
+                <h3 class="font-serif italic uppercase text-xl font-bold leading-[1.15] text-paper-900">{{ c.title }}</h3>
                 <p class="mt-1 text-base text-paper-700">{{ c.performances?.length ? cities(c) : splitVenue(c.venue).name }}</p>
               </div>
               <TicketButton :url="c.ticketUrl ?? c.performances?.[0]?.ticketUrl" :provider="c.ticketProvider" :concert-title="c.title" />
@@ -249,7 +249,7 @@ const cities = (c: Concert) =>
           <NuxtImg src="/images/orchestra/kws-ensemble.jpg" alt="The KWS on stage" width="1200" class="aspect-[16/9] w-full border border-paper-300 object-cover" />
           <div>
             <p class="kws-eyebrow mb-3">The orchestra</p>
-            <h2 class="kws-title-sm mb-4">Meet the musicians of the KWS</h2>
+            <h2 class="mb-4 font-display text-2xl font-bold text-paper-900">Meet the musicians of the KWS</h2>
             <p class="mb-6 max-w-[46ch] text-lg text-paper-700">The players behind every concert, section by section.</p>
             <span class="text-base font-semibold text-paper-900 underline">Meet the orchestra</span>
           </div>
