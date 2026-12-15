@@ -15,8 +15,15 @@ const option = computed(() => String(route.query.option ?? "now"));
 const asOf = computed(() => String(route.query.asof ?? "2027-01-25"));
 const now = computed(() => Date.parse(`${asOf.value}T12:00:00-05:00`));
 
-const { data: concerts } = await useAsyncData("sketch-concerts", () =>
-  queryCollection("concerts").order("date", "ASC").all(),
+const [{ data: concerts }, { data: lceEvents }] = await Promise.all([
+  useAsyncData("sketch-concerts", () =>
+    queryCollection("concerts").order("date", "ASC").all(),
+  ),
+  useAsyncData("sketch-lce", () => queryCollection("lceEvents").all()),
+]);
+// Community events fill out the page as the season thins (Misha's note).
+const lceUpcoming = computed(() =>
+  splitLceEvents(lceEvents.value ?? [], now.value).upcoming.slice(0, 3),
 );
 type Concert = NonNullable<typeof concerts.value>[number];
 const all = computed(() => concerts.value ?? []);
@@ -24,6 +31,7 @@ const upcoming = computed(() => upcomingConcerts(all.value, now.value));
 const next = computed(() => upcoming.value[0]);
 const nextPath = computed(() => next.value?.path);
 const nextImage = computed(() => heroImage(next.value));
+const nextPoster = computed(() => posterFor(next.value?.path));
 const nextPerformances = computed(() =>
   upcomingPerformances(next.value?.performances, now.value),
 );
@@ -82,10 +90,10 @@ const groupedNow = computed(() =>
 );
 // Whole season: within each series, what you can still buy first (by next
 // show), then what's been performed (by date).
-const groupedSeason = computed(() => {
-  const ahead = upcoming.value.filter((c) => c.path !== nextPath.value);
-  return groupBySeries([...ahead, ...performed.value]);
-});
+// The next concert stays listed in its series as well as in the lead.
+const groupedSeason = computed(() =>
+  groupBySeries([...upcoming.value, ...performed.value]),
+);
 const rest = computed(() => upcoming.value.filter((c) => c.path !== nextPath.value));
 
 const groupLabel = (list: Concert[]) => {
@@ -103,6 +111,7 @@ function cardProps(c: Concert) {
     venue: c.venue,
     image: heroImage(c)?.src,
     imageAlt: heroImage(c)?.description,
+    poster: posterFor(c.path),
     slug: c.path,
     ticketUrl: c.ticketUrl,
     ticketProvider: c.ticketProvider,
@@ -120,7 +129,7 @@ const cities = (c: Concert) =>
   <div class="bg-paper-50">
     <div class="mx-auto max-w-shell px-6 lg:px-10">
       <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-6 lg:pt-14">
-        <h1 class="font-display text-3xl font-bold text-paper-900">Concerts &amp; events</h1>
+        <h1 class="font-display text-3xl font-normal text-paper-900">Concerts &amp; events</h1>
         <p class="text-base text-paper-600">
           <span class="font-semibold text-paper-900">{{ performanceCount }} performances</span>
           across the {{ seasonLabel }} season
@@ -128,8 +137,11 @@ const cities = (c: Concert) =>
       </div>
 
       <!-- Lead: next concert -->
-      <section v-if="next" class="mb-10 grid border border-paper-900 lg:grid-cols-[1.1fr_1fr]">
-        <NuxtLink :to="nextPath" class="block aspect-video border-b border-paper-900 no-underline lg:aspect-auto lg:border-b-0 lg:border-r">
+      <section v-if="next" :class="['mb-10 grid border border-paper-900', nextPoster ? 'lg:grid-cols-[1.6fr_1fr]' : 'lg:grid-cols-[1.1fr_1fr]']">
+        <NuxtLink v-if="nextPoster" :to="nextPath" class="flex items-center border-b border-paper-900 bg-paper-900 no-underline lg:border-b-0 lg:border-r">
+          <NuxtImg :src="nextPoster" :alt="`Poster for ${next.title}`" width="1512" sizes="md:100vw lg:60vw" class="block aspect-[1512/907] w-full" />
+        </NuxtLink>
+        <NuxtLink v-else :to="nextPath" class="block aspect-video border-b border-paper-900 no-underline lg:aspect-auto lg:border-b-0 lg:border-r">
           <NuxtImg
             v-if="nextImage"
             v-focus="imageFocus(nextImage.src)"
@@ -140,13 +152,13 @@ const cities = (c: Concert) =>
             class="h-full w-full object-cover"
           />
         </NuxtLink>
-        <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+        <div :class="['flex flex-col justify-center p-6 sm:p-8', nextPoster ? 'lg:px-10 lg:py-6' : 'lg:p-10']">
           <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <span v-if="next.series" class="text-base font-medium text-paper-600">{{ next.series }}</span>
             <span class="kws-eyebrow kws-eyebrow--ink whitespace-nowrap">Next concert</span>
           </div>
           <h2 class="kws-title mb-4 break-words">{{ next.title }}</h2>
-          <p v-if="next.description" class="mb-6 max-w-[46ch] text-base text-paper-600 sm:text-lg">{{ next.description }}</p>
+          <p v-if="next.description && !nextPoster" class="mb-6 max-w-[46ch] text-base text-paper-600 sm:text-lg">{{ next.description }}</p>
           <dl class="mb-7">
             <dd class="text-base text-paper-800">{{ longDate(next.date) }} · {{ timeOf(next.date) }}</dd>
             <dd class="mt-3 text-base text-paper-800">
@@ -161,7 +173,7 @@ const cities = (c: Concert) =>
       <section v-else-if="option !== 'now'" class="mb-10 grid gap-8 border border-paper-900 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:p-12">
         <div>
           <span class="kws-eyebrow kws-eyebrow--ink mb-4 block">{{ seasonLabel }} season</span>
-          <h2 class="font-display text-4xl font-bold text-paper-900">Thank you for a wonderful season</h2>
+          <h2 class="font-display text-4xl font-normal text-paper-900">Thank you for a wonderful season</h2>
         </div>
         <div>
           <p class="mb-7 max-w-[46ch] text-lg text-paper-600">The {{ seasonStart + 1 }}/{{ String(seasonStart + 2).slice(-2) }} season will be announced here. Join the newsletter to hear about it first.</p>
@@ -197,6 +209,7 @@ const cities = (c: Concert) =>
         <nav class="-mx-6 mb-10 border-y border-paper-300 bg-paper-50 px-6 py-3 lg:-mx-10 lg:px-10">
           <ul class="flex flex-wrap gap-x-6 gap-y-2">
             <li v-for="g in groupedSeason" :key="g.series" class="text-base font-medium text-paper-700">{{ g.series }}</li>
+            <li v-if="lceUpcoming.length" class="text-base font-medium text-paper-700">Community</li>
             <li class="text-base font-medium text-paper-700">Past concerts</li>
           </ul>
         </nav>
@@ -208,29 +221,28 @@ const cities = (c: Concert) =>
             </div>
             <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               <template v-for="c in g.concerts" :key="c.path">
-                <SketchPlayedCard v-if="isPast(c)" :title="c.title" :date="c.date" :series="c.series" :image="heroImage(c)?.src" :slug="c.path" />
-                <ConcertCard v-else v-bind="cardProps(c)" />
+                <SketchPlayedCard v-if="isPast(c)" :title="c.title" :date="c.date" :series="c.series" :image="heroImage(c)?.src" :poster="posterFor(c.path)" :slug="c.path" />
+                <ConcertCard v-else v-bind="cardProps(c)" :featured="c.path === nextPath" />
               </template>
             </div>
           </section>
         </div>
-        <div class="my-14 flex flex-col gap-3 border-y border-paper-300 py-6 sm:flex-row sm:items-baseline sm:justify-between">
-          <p class="text-lg text-paper-800">Looking for an earlier concert?</p>
-          <span class="text-base font-semibold text-paper-900 underline">Browse past concerts by season</span>
-        </div>
+        <div class="h-14" />
       </template>
 
       <!-- LIST: short list plus standing sections -->
       <template v-else-if="option === 'list'">
         <section v-if="rest.length" class="pb-14">
           <div class="mb-2 flex flex-col gap-1 border-b-2 border-paper-900 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 class="font-display text-2xl font-bold text-paper-900">Still to come this season</h2>
+            <h2 class="font-sans text-2xl font-bold text-paper-900">Still to come this season</h2>
             <span class="kws-eyebrow sm:whitespace-nowrap">{{ numberWord(rest.length) }} concert{{ rest.length === 1 ? "" : "s" }}</span>
           </div>
           <ul class="divide-y divide-paper-300">
-            <li v-for="c in rest" :key="c.path" class="grid gap-x-8 gap-y-3 py-6 md:grid-cols-[13rem_1fr_auto] md:items-center">
-              <p class="text-base font-medium text-paper-800">{{ shortDate((upcomingPerformances(c.performances, now)[0] ?? c).date) }}</p>
+            <li v-for="c in rest" :key="c.path" class="grid gap-x-8 gap-y-4 py-6 md:grid-cols-[15rem_1fr_auto] md:items-center">
+              <NuxtImg v-if="posterFor(c.path)" :src="posterFor(c.path)" :alt="`Poster for ${c.title}`" width="600" class="block aspect-[1512/907] w-full border border-paper-300" />
+              <NuxtImg v-else-if="heroImage(c)" v-focus="imageFocus(heroImage(c)!.src)" :src="heroImage(c)!.src" :alt="c.title" width="600" class="block aspect-[1512/907] w-full border border-paper-300 object-cover" />
               <div>
+                <p class="text-base font-medium text-paper-800">{{ shortDate((upcomingPerformances(c.performances, now)[0] ?? c).date) }}</p>
                 <p class="text-base text-paper-600">{{ c.series }}<template v-if="c.performances?.length"> · {{ c.performances.length }} performances</template></p>
                 <h3 class="font-serif italic uppercase text-xl font-bold leading-[1.15] text-paper-900">{{ c.title }}</h3>
                 <p class="mt-1 text-base text-paper-700">{{ c.performances?.length ? cities(c) : splitVenue(c.venue).name }}</p>
@@ -249,7 +261,7 @@ const cities = (c: Concert) =>
           <NuxtImg src="/images/orchestra/kws-ensemble.jpg" alt="The KWS on stage" width="1200" class="aspect-[16/9] w-full border border-paper-300 object-cover" />
           <div>
             <p class="kws-eyebrow mb-3">The orchestra</p>
-            <h2 class="mb-4 font-display text-2xl font-bold text-paper-900">Meet the musicians of the KWS</h2>
+            <h2 class="mb-4 font-sans text-2xl font-bold text-paper-900">Meet the musicians of the KWS</h2>
             <p class="mb-6 max-w-[46ch] text-lg text-paper-700">The players behind every concert, section by section.</p>
             <span class="text-base font-semibold text-paper-900 underline">Meet the orchestra</span>
           </div>
@@ -266,8 +278,9 @@ const cities = (c: Concert) =>
               <span class="text-base font-semibold text-paper-900 underline">All past concerts</span>
             </div>
           </div>
+          <NuxtImg v-if="posterFor(lastPerformed.path)" :src="posterFor(lastPerformed.path)" :alt="`Poster for ${lastPerformed.title}`" width="1512" class="block aspect-[1512/907] w-full border border-paper-300" />
           <NuxtImg
-            v-if="heroImage(lastPerformed)"
+            v-else-if="heroImage(lastPerformed)"
             v-focus="imageFocus(heroImage(lastPerformed)!.src)"
             :src="heroImage(lastPerformed)!.src"
             :alt="lastPerformed.title"
@@ -277,6 +290,33 @@ const cities = (c: Concert) =>
         </div>
       </section>
     </template>
+
+    <!-- Community events: every option, so the page has something to show
+         when few concerts remain. -->
+    <section v-if="lceUpcoming.length" class="border-y border-paper-300 bg-paper-100">
+      <div class="mx-auto max-w-shell px-6 py-12 lg:px-10 lg:py-16">
+        <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <h2 class="font-sans text-2xl font-bold text-paper-900">Learning &amp; community engagement</h2>
+          <span class="text-base font-semibold text-paper-900 underline">See all community events</span>
+        </div>
+        <ul class="max-w-4xl divide-y divide-paper-300 border-y border-paper-300">
+          <li v-for="event in lceUpcoming" :key="event.id" class="py-5 sm:flex sm:gap-8">
+            <p class="text-base font-medium text-paper-600 sm:w-52 sm:shrink-0">{{ longDate(eventDateTime(event)) }}</p>
+            <div class="mt-1 min-w-0 sm:mt-0">
+              <h3 class="font-sans text-xl font-bold leading-[1.15] text-paper-900">{{ event.title }}</h3>
+              <p class="mt-1 text-base text-paper-800">{{ event.location }}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div v-if="option === 'season'" class="mx-auto max-w-shell px-6 lg:px-10">
+      <div class="my-12 flex flex-col gap-3 border-y border-paper-300 py-6 sm:flex-row sm:items-baseline sm:justify-between">
+        <p class="text-lg text-paper-800">Looking for an earlier concert?</p>
+        <span class="text-base font-semibold text-paper-900 underline">Browse past concerts by season</span>
+      </div>
+    </div>
 
     <SketchCtaBand v-if="option !== 'now'" />
   </div>

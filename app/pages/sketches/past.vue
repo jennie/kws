@@ -35,7 +35,7 @@ const seasons = computed(() => {
   <div class="bg-paper-50">
     <div class="mx-auto max-w-shell px-6 pb-16 lg:px-10">
       <div class="pt-10 pb-8 lg:pt-14">
-        <h1 class="font-display text-3xl font-bold text-paper-900">Past concerts</h1>
+        <h1 class="font-display text-3xl font-normal text-paper-900">Past concerts</h1>
         <p class="mt-3 max-w-[60ch] text-lg text-paper-700">Programmes, artists and photos from earlier seasons.</p>
       </div>
       <nav class="-mx-6 mb-10 border-y border-paper-300 px-6 py-3 lg:-mx-10 lg:px-10">
@@ -45,11 +45,11 @@ const seasons = computed(() => {
       </nav>
       <section v-for="s in seasons" :key="s.label" class="mb-14">
         <div class="mb-6 flex items-baseline justify-between border-b-2 border-paper-900 pb-3">
-          <h2 class="font-display text-2xl font-bold text-paper-900">{{ s.label }} season</h2>
+          <h2 class="font-sans text-2xl font-bold text-paper-900">{{ s.label }} season</h2>
           <span class="kws-eyebrow">{{ s.concerts.length }} concerts</span>
         </div>
         <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          <SketchPlayedCard v-for="c in s.concerts" :key="c.path" :title="c.title" :date="c.date" :series="c.series" :image="heroImage(c)?.src" :slug="c.path" :muted="false" />
+          <SketchPlayedCard v-for="c in s.concerts" :key="c.path" :title="c.title" :date="c.date" :series="c.series" :image="heroImage(c)?.src" :poster="posterFor(c.path)" :slug="c.path" :muted="false" />
         </div>
       </section>
     </div>

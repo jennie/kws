@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   venue?: string
   image?: string
   imageAlt?: string
+  poster?: string
   slug: string
   ticketUrl?: string
   ticketProvider?: string
@@ -37,14 +38,16 @@ const dayNumber = computed(() => {
 
 const venueParts = computed(() => splitVenue(props.venue))
 
-const performerLine = computed(() => {
-  const parts: string[] = []
-  if (props.conductor) parts.push(`${props.conductor}, conductor`)
+// Names in bold capitals, roles in regular weight, per the brand kit's
+// "naming guest artists" style.
+const performers = computed(() => {
+  const list: { name: string; role?: string }[] = []
+  if (props.conductor) list.push({ name: props.conductor, role: 'conductor' })
   for (const a of props.artists ?? []) {
     const role = a.role.toLowerCase()
-    parts.push(a.name.toLowerCase().includes(role) ? a.name : `${a.name}, ${role}`)
+    list.push(a.name.toLowerCase().includes(role) ? { name: a.name } : { name: a.name, role })
   }
-  return parts.join(' · ')
+  return list
 })
 
 const statusLabel = computed(() => {
@@ -57,7 +60,7 @@ const statusLabel = computed(() => {
 })
 
 const imageBroken = ref(false)
-const showImage = computed(() => !!props.image && !imageBroken.value)
+const showImage = computed(() => !!(props.poster || props.image) && !imageBroken.value)
 const imgRef = ref<{ $el: HTMLImageElement } | null>(null)
 
 onMounted(() => {
@@ -70,7 +73,18 @@ onMounted(() => {
   <article class="group flex h-full flex-col border border-paper-300 bg-paper-50">
     <NuxtLink :to="slug" class="block no-underline" :aria-label="title">
       <NuxtImg
-        v-if="showImage"
+        v-if="showImage && poster"
+        ref="imgRef"
+        :src="poster"
+        :alt="`Poster for ${title}`"
+        width="900"
+        sizes="100vw sm:50vw lg:440px"
+        loading="lazy"
+        class="block aspect-[1512/907] w-full border-b border-paper-300"
+        @error="imageBroken = true"
+      />
+      <NuxtImg
+        v-else-if="showImage"
         ref="imgRef"
         :src="image"
         :alt="imageAlt || title"
@@ -81,12 +95,12 @@ onMounted(() => {
         :fit="focus ? undefined : 'cover'"
         :modifiers="focus ? undefined : { position: 'top' }"
         loading="lazy"
-        class="block aspect-[3/2] w-full object-cover border-b border-paper-300"
+        class="block aspect-[1512/907] w-full object-cover border-b border-paper-300"
         @error="imageBroken = true"
       />
       <div
         v-else
-        class="kws-card-fallback flex aspect-[3/2] items-center justify-center border-b border-paper-300 text-paper-50"
+        class="kws-card-fallback flex aspect-[1512/907] items-center justify-center border-b border-paper-300 text-paper-50"
       >
         <span class="font-display text-[clamp(3.5rem,12cqw,6rem)] font-medium leading-none">
           {{ dayNumber }}
@@ -100,7 +114,7 @@ onMounted(() => {
         <span :style="`font-size:1rem;line-height:1.4;white-space:nowrap;text-transform:none;letter-spacing:normal;font-weight:${featured ? 600 : 500};color:var(${featured ? '--color-paper-900' : '--color-paper-600'});`">{{ statusLabel }}</span>
       </div>
 
-      <h3 class="mb-4 text-balance font-serif italic uppercase text-xl font-bold leading-[1.15] text-paper-900">
+      <h3 class="mb-4 text-balance font-sans text-xl font-bold leading-[1.15] text-paper-900">
         <NuxtLink :to="slug" class="no-underline hover:underline">{{ title }}</NuxtLink>
       </h3>
 
@@ -117,14 +131,18 @@ onMounted(() => {
             </dd>
           </template>
         </dl>
-        <p v-if="performerLine" class="mb-5 text-sm font-medium text-paper-600">{{ performerLine }}</p>
+        <p v-if="performers.length" class="mb-5 text-sm text-paper-600">
+          <template v-for="(p, i) in performers" :key="p.name"><span v-if="i"> · </span><span class="font-bold uppercase tracking-[0.02em] text-paper-800">{{ p.name }}</span><template v-if="p.role">, {{ p.role }}</template></template>
+        </p>
         <div class="mt-auto border-t border-paper-200 pt-5">
           <TicketButton :url="ticketUrl" :provider="ticketProvider" :concert-title="title" block />
         </div>
       </template>
 
       <template v-else>
-        <p v-if="performerLine" class="mb-4 text-sm font-medium text-paper-600">{{ performerLine }}</p>
+        <p v-if="performers.length" class="mb-4 text-sm text-paper-600">
+          <template v-for="(p, i) in performers" :key="p.name"><span v-if="i"> · </span><span class="font-bold uppercase tracking-[0.02em] text-paper-800">{{ p.name }}</span><template v-if="p.role">, {{ p.role }}</template></template>
+        </p>
         <ul class="mt-auto">
           <li
             v-for="(p, i) in performances"

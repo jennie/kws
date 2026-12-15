@@ -168,7 +168,7 @@ export default defineNuxtConfig({
     preload: true,
     families: {
       Cabin: [400, 500, 600, 700],
-      "EB Garamond": { wght: [600, 700], ital: [700] },
+      "EB Garamond": { wght: [400, 600, 700], ital: [700] },
     },
   },
 
