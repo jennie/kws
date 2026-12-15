@@ -213,19 +213,17 @@ onMounted(() => {
         <NuxtLink
           :to="nextPath"
           :aria-label="next.title"
-          class="block aspect-video border-b border-paper-900 no-underline lg:aspect-auto lg:border-b-0 lg:border-r"
+          class="block aspect-video border-b border-paper-900 no-underline lg:relative lg:aspect-auto lg:border-b-0 lg:border-r"
         >
           <NuxtImg
             v-if="nextImage"
             :src="nextImage.src"
             :alt="nextImage.description || next.title"
             width="1600"
-            height="900"
             sizes="md:100vw lg:55vw"
-            fit="cover"
-            :modifiers="{ position: 'top' }"
             fetchpriority="high"
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover lg:absolute lg:inset-0"
+            :style="{ objectPosition: cropPosition(nextImage.crop) }"
           />
         </NuxtLink>
         <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
@@ -370,6 +368,7 @@ onMounted(() => {
               :venue="concert.venue"
               :image="heroImage(concert)?.src"
               :image-alt="heroImage(concert)?.description"
+              :image-crop="heroImage(concert)?.crop"
               :slug="concert.path"
               :ticket-url="concert.ticketUrl"
               :ticket-provider="concert.ticketProvider"

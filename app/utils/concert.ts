@@ -107,3 +107,10 @@ export function splitVenue(value?: string): { name: string; city: string } {
     city: parts.length > 1 ? `${parts.slice(1).join(',').trim()}, ON` : ''
   }
 }
+
+// CSS object-position for a photo's `crop` setting. Canadian "centre" in the
+// content, US "center" in CSS. Unset means top, the crop every photo had
+// before the field existed.
+export function cropPosition(crop?: string | null) {
+  return (crop ?? 'top').replace('centre', 'center')
+}

@@ -12,7 +12,11 @@ export default defineContentConfig({
         images: z.array(z.object({
           src: z.string(),
           description: z.string().optional(),
-          credit: z.string().optional()
+          credit: z.string().optional(),
+          // Which part of the photo to keep when it's cropped to fit a card,
+          // the home page lead or a thumbnail. Unset keeps the top, which is
+          // how every photo was cropped before this field existed.
+          crop: z.enum(['top left', 'top', 'top right', 'left', 'centre', 'right', 'bottom left', 'bottom', 'bottom right']).optional()
         })).min(1),
         description: z.string(),
         ticketUrl: z.string().optional(),

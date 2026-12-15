@@ -12,6 +12,8 @@ const props = withDefaults(defineProps<{
   venue?: string
   image?: string
   imageAlt?: string
+  // The photo's `crop` setting from Studio: which part to keep.
+  imageCrop?: string | null
   slug: string
   ticketUrl?: string
   ticketProvider?: string
@@ -71,12 +73,10 @@ onMounted(() => {
         :src="image"
         :alt="imageAlt || title"
         width="600"
-        height="400"
         sizes="100vw sm:50vw lg:440px"
-        fit="cover"
-        :modifiers="{ position: 'top' }"
         loading="lazy"
         class="block aspect-[3/2] w-full object-cover border-b border-paper-300"
+        :style="{ objectPosition: cropPosition(imageCrop) }"
         @error="imageBroken = true"
       />
       <div
