@@ -24,6 +24,10 @@ const props = withDefaults(defineProps<{
   featured: false
 })
 
+// Crop around the face when the photo has a focus point; otherwise the old
+// top-anchored crop.
+const focus = computed(() => imageFocus(props.image))
+
 const isTouring = computed(() => (props.performances?.length ?? 0) > 0)
 
 const dayNumber = computed(() => {
@@ -70,11 +74,12 @@ onMounted(() => {
         ref="imgRef"
         :src="image"
         :alt="imageAlt || title"
+        v-focus="focus"
         width="600"
-        height="400"
+        :height="focus ? undefined : 400"
         sizes="100vw sm:50vw lg:440px"
-        fit="cover"
-        :modifiers="{ position: 'top' }"
+        :fit="focus ? undefined : 'cover'"
+        :modifiers="focus ? undefined : { position: 'top' }"
         loading="lazy"
         class="block aspect-[3/2] w-full object-cover border-b border-paper-300"
         @error="imageBroken = true"
