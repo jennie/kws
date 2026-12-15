@@ -449,8 +449,10 @@ onMounted(() => {
         </div>
 
         <!--
-          Rows carry no link of their own: LCE events are listing-only, so every
-          row would point at /community and repeat the link above it.
+          LCE events are listing-only, so a title links to the event's own
+          external page (`linkUrl`) in a new tab, the same target as the
+          "More about this event" link on /community. Titles without one stay
+          plain text.
         -->
         <ul
           class="max-w-4xl divide-y divide-paper-300 border-y border-paper-300"
@@ -467,7 +469,16 @@ onMounted(() => {
               <h3
                 class="font-display text-xl font-semibold tracking-tight text-paper-900"
               >
-                {{ event.title }}
+                <a
+                  v-if="event.linkUrl"
+                  :href="event.linkUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="no-underline hover:underline"
+                  >{{ event.title
+                  }}<span class="sr-only"> (opens in a new tab)</span></a
+                >
+                <template v-else>{{ event.title }}</template>
               </h3>
               <p class="mt-1 text-base text-paper-800">{{ event.location }}</p>
             </div>
