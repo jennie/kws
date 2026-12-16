@@ -8,10 +8,6 @@ artists:
 conductor: Monica Chen
 date: '2027-03-20T19:30:00'
 description: Join the KWS, emerging Canadian conductor Monica Chen, and our brilliant guest soloists, as we fill the air with songs of life, death and love. Music by Puccini, Verdi, Bellini, and many more of your favourites!
-longDescription: |-
-  Sample text for the preview only. This is where Katherine's one or two paragraphs about the concert will go, above the photo, the conductor and the guest artists.
-
-  A second paragraph shows the spacing between paragraphs. Remove this sample before the changes go live.
 images:
   - src: /images/artists/monica-chen.jpg
     description: Conductor Monica Chen holding a baton.
