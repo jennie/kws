@@ -21,7 +21,7 @@ const current = computed(() => route.path.replace(/\/$/, '') || '/')
           class="inline-block py-1 -my-1 text-base no-underline hover:text-paper-900 hover:underline"
           :class="
             current === link.to
-              ? 'font-semibold text-paper-900'
+              ? 'font-bold text-paper-900'
               : 'font-medium text-paper-700'
           "
         >

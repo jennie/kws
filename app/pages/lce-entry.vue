@@ -288,7 +288,7 @@ const hasErrors = computed(() => errorList.value.length > 0 || !!submitError.val
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <h1
-      class="font-display text-3xl font-bold tracking-tight text-paper-900 sm:text-4xl"
+      class="font-display text-3xl font-bold text-paper-900"
     >
       Add a community event
     </h1>
@@ -299,7 +299,7 @@ const hasErrors = computed(() => errorList.value.length > 0 || !!submitError.val
       </p>
 
       <div v-else-if="!user" class="border-2 border-paper-900 p-5">
-        <h2 class="font-display text-xl font-semibold text-paper-900">
+        <h2 class="font-display text-xl font-bold text-paper-900">
           Sign in to continue
         </h2>
         <p class="mt-1 text-base text-paper-700">
@@ -319,7 +319,7 @@ const hasErrors = computed(() => errorList.value.length > 0 || !!submitError.val
         class="border-2 border-paper-900 p-5"
         role="status"
       >
-        <h2 class="font-display text-xl font-semibold text-paper-900">
+        <h2 class="font-display text-xl font-bold text-paper-900">
           Published.
         </h2>
         <p class="mt-1 text-base text-paper-700">

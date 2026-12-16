@@ -19,12 +19,12 @@ useSeoMeta({
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <AboutSubNav />
     <header class="max-w-reading">
-      <h1 class="font-display text-3xl font-bold tracking-tight text-paper-900 sm:text-4xl">Work with the KWS</h1>
+      <h1 class="font-display text-3xl font-bold text-paper-900">Work with the KWS</h1>
     </header>
 
     <article
       v-if="page && hasOpenings"
-      class="prose dark:prose-invert mt-6 max-w-reading [&_h2]:text-2xl sm:[&_h2]:text-3xl"
+      class="prose dark:prose-invert text-base mt-6 max-w-reading [&_h2]:text-2xl"
     >
       <p>{{ page.intro }}</p>
       <ContentRenderer :value="page" />

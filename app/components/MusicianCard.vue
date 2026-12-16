@@ -52,12 +52,12 @@ const placeholder = computed(() => {
       :style="placeholder"
       class="flex aspect-square w-full items-center justify-center border border-paper-300"
     >
-      <span class="font-display text-3xl font-semibold tracking-tight text-paper-600 sm:text-4xl">
+      <span class="font-display text-3xl font-bold tracking-[-0.01em] text-paper-600 sm:text-4xl">
         {{ initials }}
       </span>
     </div>
 
-    <p class="mt-3 font-display text-base font-semibold leading-snug tracking-tight text-paper-900">
+    <p class="mt-3 font-display text-base font-bold leading-snug tracking-[-0.01em] text-paper-900">
       {{ name }}
     </p>
     <p v-if="chair" class="mt-1 text-sm text-paper-600">

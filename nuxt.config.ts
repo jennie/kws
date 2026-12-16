@@ -168,6 +168,7 @@ export default defineNuxtConfig({
     preload: true,
     families: {
       Archivo: [400, 500, 600, 700],
+      "EB Garamond": { ital: [700] },
     },
   },
 

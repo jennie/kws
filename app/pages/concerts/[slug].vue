@@ -63,7 +63,7 @@ useHead({
       <p v-if="concert.series" class="mt-8 text-base font-medium text-paper-600">
         {{ concert.series }}
       </p>
-      <h1 class="mt-2 font-display text-4xl font-bold leading-[1.05] tracking-tight text-paper-900 lg:text-5xl">
+      <h1 class="kws-title mt-2 text-balance break-words">
         {{ concert.title }}
       </h1>
 
@@ -147,7 +147,7 @@ useHead({
 
     <!-- Touring: performances block replaces single date/venue + CTA -->
     <section v-if="isTouring" class="mt-10 max-w-reading" aria-labelledby="performances">
-      <h2 id="performances" class="scroll-mt-8 font-display text-2xl font-semibold tracking-tight text-paper-900">
+      <h2 id="performances" class="scroll-mt-8 font-display text-2xl font-bold text-paper-900">
         Performances
       </h2>
       <ul class="mt-4 border-t-2 border-paper-900">
@@ -193,7 +193,7 @@ useHead({
 
     <!-- More in series -->
     <section v-if="moreInSeries.length" :aria-label="`More in ${concert.series}`" class="mt-20 max-w-4xl">
-      <h2 class="font-display text-2xl font-semibold tracking-tight text-paper-900">
+      <h2 class="font-display text-2xl font-bold text-paper-900">
         More in {{ concert.series }}
       </h2>
       <!--
@@ -223,7 +223,7 @@ useHead({
             class="block aspect-[3/2] w-24 shrink-0 border border-paper-300 object-cover sm:w-full sm:border-0 sm:border-b sm:border-paper-300"
           />
           <div class="sm:p-4">
-            <span class="block font-display text-lg font-semibold leading-tight text-paper-900">{{ c.title }}</span>
+            <span class="block font-display text-lg font-bold leading-tight tracking-[-0.01em] text-paper-900">{{ c.title }}</span>
             <span class="mt-1 block text-base text-paper-600">{{ longDate(c.date) }}</span>
           </div>
         </NuxtLink>
