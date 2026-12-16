@@ -55,95 +55,99 @@ useHead({
 
 <template>
   <article v-if="concert" class="mx-auto max-w-shell px-6 py-12 lg:px-10">
-    <div class="max-w-reading">
-      <NuxtLink to="/" class="inline-block text-base font-medium">
-        ← All concerts
-      </NuxtLink>
-
-      <p v-if="concert.series" class="mt-8 text-base font-medium text-paper-600">
-        {{ concert.series }}
-      </p>
-      <h1 class="kws-title mt-2 text-balance break-words">
-        {{ concert.title }}
-      </h1>
-
-      <!-- Single-date meta -->
-      <dl v-if="!isTouring" class="mt-6 space-y-2">
-        <div>
-          <dt class="sr-only">Date and time</dt>
-          <dd class="text-lg text-paper-800">{{ longDate(concert.date) }} · {{ timeOf(concert.date) }}</dd>
-        </div>
-        <div>
-          <dt class="sr-only">Venue</dt>
-          <dd class="text-lg text-paper-800">{{ concert.venue }}</dd>
-        </div>
-      </dl>
-
-      <p v-if="concert.description" class="mt-6 text-lg leading-relaxed text-paper-800">
-        {{ concert.description }}
-      </p>
-
-      <!--
-        Ticket CTA above the hero, so it shows on landing without scrolling.
-        Touring concerts have one ticket link per stop, so their button jumps
-        to the Performances list instead of leaving the site.
-      -->
-      <div class="mt-8">
-        <TicketButton
-          v-if="!isTouring"
-          :url="concert.ticketUrl"
-          :provider="concert.ticketProvider"
-          :concert-title="concert.title"
-          size="lg"
-        />
-        <a
-          v-else
-          href="#performances"
-          class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 border-2 border-paper-900 bg-paper-900 px-7 py-3.5 font-sans text-lg font-bold text-paper-50 no-underline transition-colors hover:bg-paper-50 hover:text-paper-900"
-        >
-          Buy tickets
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
-            <path d="M12 5v14" />
-            <path d="m5 12 7 7 7-7" />
-          </svg>
-        </a>
-      </div>
-
-      <!--
-        Long description: under the concert details and the ticket button,
-        above the hero, which is usually the conductor or a guest artist.
-        The button stays first so it is still visible on landing.
-      -->
-      <div v-if="longDescriptionParagraphs.length" class="mt-10 space-y-5 text-lg leading-relaxed text-paper-800">
-        <p v-for="(paragraph, i) in longDescriptionParagraphs" :key="i">
-          {{ paragraph }}
-        </p>
-      </div>
-    </div>
+    <NuxtLink to="/" class="inline-block text-base font-medium">
+      ← All concerts
+    </NuxtLink>
 
     <!--
+      Lead block, after the design team's concert page wireframe: the hero on
+      the left and the concert's details and ticket button on the right, in one
+      bordered block like the home page lead. Below lg the text comes first, so
+      the ticket button still shows on landing without scrolling.
+
       The hero is never cropped. It is the concert's key art, and a ratio crop
-      throws away the detail that makes the photograph worth showing: the 16:9
-      version of the Opera Pops hero cut the conductor's baton out of frame.
-      Passing height as well as width would make the image pipeline crop to
-      that ratio server-side, so only width is set here. Height is bounded
-      instead, because the sources are mixed orientation and an uncropped
-      1600px portrait at full column width runs taller than the viewport and
-      buries the ticket button underneath it.
+      throws away the detail that makes the photograph worth showing: a 16:9
+      crop of the Opera Pops hero cut the conductor's baton out of frame. Only
+      width is passed, because passing height too would make the image pipeline
+      crop server-side. The image sits whole on a paper ground, and its height
+      is bounded because an uncropped portrait would otherwise run taller than
+      the viewport.
     -->
-    <figure v-if="hero" class="mt-10 max-w-4xl">
-      <NuxtImg
-        :src="hero.src"
-        :alt="hero.description ?? concert.title"
-        width="1600"
-        sizes="md:100vw lg:1008px"
-        fetchpriority="high"
-        class="block h-auto max-h-[36rem] w-auto max-w-full border border-paper-300"
-      />
-      <figcaption v-if="heroCaption" class="mt-2 text-base italic text-paper-500">
-        {{ heroCaption }}
-      </figcaption>
-    </figure>
+    <div :class="['mt-8 grid border border-paper-900', hero && 'lg:grid-cols-[1.1fr_1fr]']">
+      <div class="flex flex-col justify-center p-6 sm:p-8 lg:order-2 lg:p-10">
+        <p v-if="concert.series" class="text-base font-medium text-paper-600">
+          {{ concert.series }}
+        </p>
+        <h1 class="kws-title mt-2 text-balance break-words">
+          {{ concert.title }}
+        </h1>
+
+        <p v-if="concert.description" class="mt-5 max-w-[46ch] text-lg text-paper-600">
+          {{ concert.description }}
+        </p>
+
+        <!-- Single-date meta -->
+        <dl v-if="!isTouring" class="mt-6 space-y-2">
+          <div>
+            <dt class="sr-only">Date and time</dt>
+            <dd class="text-lg text-paper-800">{{ longDate(concert.date) }} · {{ timeOf(concert.date) }}</dd>
+          </div>
+          <div>
+            <dt class="sr-only">Venue</dt>
+            <dd class="text-lg text-paper-800">{{ concert.venue }}</dd>
+          </div>
+        </dl>
+
+        <!--
+          Touring concerts have one ticket link per stop, so their button jumps
+          to the Performances list instead of leaving the site.
+        -->
+        <div class="mt-8">
+          <TicketButton
+            v-if="!isTouring"
+            :url="concert.ticketUrl"
+            :provider="concert.ticketProvider"
+            :concert-title="concert.title"
+            size="lg"
+          />
+          <a
+            v-else
+            href="#performances"
+            class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 border-2 border-paper-900 bg-paper-900 px-7 py-3.5 font-sans text-lg font-bold text-paper-50 no-underline transition-colors hover:bg-paper-50 hover:text-paper-900"
+          >
+            Buy tickets
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
+              <path d="M12 5v14" />
+              <path d="m5 12 7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <figure
+        v-if="hero"
+        class="flex flex-col items-center justify-center border-t border-paper-900 bg-paper-100 lg:order-1 lg:border-r lg:border-t-0"
+      >
+        <NuxtImg
+          :src="hero.src"
+          :alt="hero.description ?? concert.title"
+          width="1600"
+          sizes="md:100vw lg:55vw"
+          fetchpriority="high"
+          class="block h-auto max-h-[36rem] w-auto max-w-full"
+        />
+        <figcaption v-if="heroCaption" class="w-full px-4 py-2 text-base italic text-paper-600">
+          {{ heroCaption }}
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Long description: under the lead block, above the performers. -->
+    <div v-if="longDescriptionParagraphs.length" class="mt-10 max-w-reading space-y-5 text-lg leading-relaxed text-paper-800">
+      <p v-for="(paragraph, i) in longDescriptionParagraphs" :key="i">
+        {{ paragraph }}
+      </p>
+    </div>
 
     <!-- Touring: performances block replaces single date/venue + CTA -->
     <section v-if="isTouring" class="mt-10 max-w-reading" aria-labelledby="performances">
