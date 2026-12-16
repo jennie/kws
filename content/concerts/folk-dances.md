@@ -12,7 +12,6 @@ images:
     description: Violinist Erika Raum holding her violin.
 poster:
   src: /images/posters/folk-dances.png
-  description: "Poster for Folk Dances: a painting of cherries spilling from a wooden bowl."
 series: Masterworks
 ticketProvider: Centre In The Square
 ticketUrl: https://kwtickets.evenue.net/event/26-27/27EE0213

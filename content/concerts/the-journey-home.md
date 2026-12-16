@@ -12,7 +12,6 @@ images:
     description: Soprano Rachel Krehm.
 poster:
   src: /images/posters/the-journey-home.png
-  description: "Poster for The Journey Home: a painting of riders and cattle on a country road at dusk."
 series: Masterworks
 ticketProvider: Centre In The Square
 ticketUrl: https://kwtickets.evenue.net/event/26-27/27EE0515

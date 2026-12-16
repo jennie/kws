@@ -20,7 +20,6 @@ performances:
     ticketProvider: Ticketscene
 poster:
   src: /images/posters/how-suite-it-is.png
-  description: "Poster for How Suite It Is: a still life of fruit and flowers with a monkey."
 series: Baroque & Beyond
 venue: Knox Presbyterian Church, Waterloo
 ---

@@ -16,7 +16,6 @@ images:
   - src: /images/artists/martin-macdonald.jpg
 poster:
   src: /images/posters/yuletide-pops.png
-  description: "Poster for Yuletide Pops: a painting of a crowd skating on a frozen pond."
 seo:
   description: Celebrate the joy of the season with Yuletide Pops, a festive concert filled with holiday favourites, orchestral sparkle, and the unmistakable sound of the Kitchener-Waterloo Symphony. Gather family and friends for a holiday tradition filled with warm seasonal cheer.
 series: Pops

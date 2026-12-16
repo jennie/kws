@@ -26,7 +26,6 @@ performances:
     ticketProvider: Ticketscene
 poster:
   src: /images/posters/moving-pictures.png
-  description: "Poster for Moving Pictures: a detail of dancing figures from Botticelli's Primavera."
 series: Baroque & Beyond
 venue: St. Matthews Centre, Kitchener
 ---
