@@ -19,7 +19,7 @@ useSeoMeta({
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <AboutSubNav />
     <header class="max-w-reading">
-      <h1 class="font-display text-3xl font-bold text-paper-900">Work with the KWS</h1>
+      <h1 class="font-serif text-3xl font-normal tracking-normal text-paper-900">Work with the KWS</h1>
     </header>
 
     <article

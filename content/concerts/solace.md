@@ -10,6 +10,9 @@ longDescription: |-
 images:
   - src: /images/artists/naomi-woo.jpg
     credit: Christa Holka
+poster:
+  src: /images/posters/solace.png
+  description: "Poster for Solace: a painting of clover and wildflowers in long grass."
 series: Masterworks
 ticketProvider: Centre In The Square
 ticketUrl: https://kwtickets.evenue.net/event/26-27/27EE0123

@@ -16,6 +16,9 @@ images:
   - src: /images/artists/elena-howard-scott.jpg
     description: Soprano Elena Howard-Scott.
     credit: Kevin McIntyre
+poster:
+  src: /images/posters/opera-pops.png
+  description: "Poster for Opera Pops: a painting of a woman in a theatre box raising opera glasses."
 seo:
   description: Monica Chen, an emerging Canadian conductor, leads a concert of opera standards and audience favourites.
 series: Pops

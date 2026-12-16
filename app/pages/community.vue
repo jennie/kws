@@ -48,7 +48,7 @@ useHead({
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <header class="max-w-reading">
-      <h1 class="font-display text-3xl font-bold text-paper-900">
+      <h1 class="font-serif text-3xl font-normal tracking-normal text-paper-900">
         {{ page?.title ?? 'Learning & community engagement' }}
       </h1>
     </header>

@@ -14,6 +14,9 @@ longDescription: |-
   Gather family, friends and kids of all ages for this beloved holiday tradition! The KWS is back at Centre in the Square, with Canadian conductor Martin MacDonald on the podium. The Grand Philharmonic Choir, Youth Choir, and Children’s Choir join the fun. Experience the joy of the season with classic holiday favourites like Sleigh Ride as well as highlights from The Polar Express, Home Alone and How the Grinch Stole Christmas. CBC's Tom Allen will narrate the classic Canadian story, "The Hockey Sweater" with orchestration composed by Abigail Richardson-Schulte.
 images:
   - src: /images/artists/martin-macdonald.jpg
+poster:
+  src: /images/posters/yuletide-pops.png
+  description: "Poster for Yuletide Pops: a painting of a crowd skating on a frozen pond."
 seo:
   description: Celebrate the joy of the season with Yuletide Pops, a festive concert filled with holiday favourites, orchestral sparkle, and the unmistakable sound of the Kitchener-Waterloo Symphony. Gather family and friends for a holiday tradition filled with warm seasonal cheer.
 series: Pops

@@ -11,6 +11,9 @@ images:
   - src: /images/artists/amanda-cordner.jpg
     description: Narrator Amanda Cordner.
     credit: Dahlia Katz
+poster:
+  src: /images/posters/the-gull-the-raccoon-and-the-last-maple.png
+  description: "Poster for The Gull, the Raccoon and the Last Maple: a painted landscape of trees and hills."
 series: Family
 ticketProvider: Ticketscene
 ticketUrl: https://ticketscene.ca/events/63858/

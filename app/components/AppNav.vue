@@ -7,6 +7,9 @@ const links = [
   { label: 'Contact', to: '/contact' }
 ]
 
+// Newsletter sign-up, on every page (design guidelines, December 2026).
+const newsletterUrl = 'https://kwsymphony.us8.list-manage.com/subscribe?u=1135719e20fe09076414f20d6&id=bf756c6648'
+
 const route = useRoute()
 const open = ref(false)
 const toggleBtn = ref<HTMLButtonElement | null>(null)
@@ -53,7 +56,9 @@ watch(() => route.path, () => { open.value = false })
            portrait, not a hypothetical width. The lg spacing returns at
            1024px, and the labels are hardcoded, so this fits by measurement
            rather than by luck. -->
-      <nav class="hidden md:block" aria-label="Primary">
+      <!-- With the newsletter button the row needs 858px, so the menu button
+           stays until 880px, measured the same way. -->
+      <nav class="hidden min-[880px]:ml-auto min-[880px]:block" aria-label="Primary">
         <ul class="flex items-center gap-1 lg:gap-2">
           <li v-for="link in links" :key="link.to">
             <NuxtLink
@@ -71,10 +76,17 @@ watch(() => route.path, () => { open.value = false })
         </ul>
       </nav>
 
+      <a
+        :href="newsletterUrl"
+        class="ml-auto inline-flex min-h-11 items-center whitespace-nowrap border-2 border-paper-900 px-4 py-1.5 text-base font-semibold text-paper-900 no-underline transition-colors hover:bg-paper-900 hover:text-paper-50 min-[880px]:ml-0"
+      >
+        Newsletter
+      </a>
+
       <button
         ref="toggleBtn"
         type="button"
-        class="-mr-2 inline-flex h-11 w-11 items-center justify-center text-paper-900 md:hidden"
+        class="-mr-2 inline-flex h-11 w-11 items-center justify-center text-paper-900 min-[880px]:hidden"
         :aria-expanded="open"
         aria-controls="mobile-menu"
         @click="open = !open"
@@ -89,7 +101,7 @@ watch(() => route.path, () => { open.value = false })
       </button>
     </div>
 
-    <div v-if="open" id="mobile-menu" class="border-t border-paper-200 px-6 pb-6 pt-2 md:hidden">
+    <div v-if="open" id="mobile-menu" class="border-t border-paper-200 px-6 pb-6 pt-2 min-[880px]:hidden">
       <nav aria-label="Primary">
         <ul class="flex flex-col">
           <li v-for="link in links" :key="link.to">

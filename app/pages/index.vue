@@ -29,6 +29,7 @@ const lceUpcoming = computed(() =>
 const next = computed(() => upcoming.value[0]);
 const nextPath = computed(() => next.value?.path);
 const nextImage = computed(() => heroImage(next.value));
+const nextPoster = computed(() => next.value?.poster);
 const nextPerformances = computed(() =>
   upcomingPerformances(next.value?.performances, now.value),
 );
@@ -192,7 +193,7 @@ onMounted(() => {
         class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-6 lg:pt-14"
       >
         <h1
-          class="font-display text-3xl font-bold text-paper-900"
+          class="font-serif text-3xl font-normal tracking-normal text-paper-900"
         >
           Concerts &amp; events
         </h1>
@@ -208,9 +209,31 @@ onMounted(() => {
       <section
         v-if="next"
         aria-labelledby="lead-title"
-        class="mb-10 grid border border-paper-900 lg:grid-cols-[1.1fr_1fr]"
+        :class="[
+          'mb-10 grid border border-paper-900',
+          nextPoster ? 'lg:grid-cols-[1.6fr_1fr]' : 'lg:grid-cols-[1.1fr_1fr]',
+        ]"
       >
+        <!-- A poster is shown whole, never cropped: its title, date and venue
+             are part of the artwork. The dark ground only shows if the text
+             column runs taller than the poster. -->
         <NuxtLink
+          v-if="nextPoster"
+          :to="nextPath"
+          :aria-label="next.title"
+          class="flex items-center border-b border-paper-900 bg-paper-900 no-underline lg:border-b-0 lg:border-r"
+        >
+          <NuxtImg
+            :src="nextPoster.src"
+            :alt="nextPoster.description || `Poster for ${next.title}`"
+            width="1512"
+            sizes="md:100vw lg:60vw"
+            fetchpriority="high"
+            class="block aspect-[1512/907] w-full"
+          />
+        </NuxtLink>
+        <NuxtLink
+          v-else
           :to="nextPath"
           :aria-label="next.title"
           class="block aspect-video border-b border-paper-900 no-underline lg:aspect-auto lg:border-b-0 lg:border-r"
@@ -228,7 +251,12 @@ onMounted(() => {
             class="h-full w-full object-cover"
           />
         </NuxtLink>
-        <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+        <div
+          :class="[
+            'flex flex-col justify-center p-6 sm:p-8',
+            nextPoster ? 'lg:px-10 lg:py-6' : 'lg:p-10',
+          ]"
+        >
           <!-- The two labels each stay whole: at 360px "Next concert" was
                breaking mid-label against the series name. Wrapping the row
                drops it to its own line instead. -->
@@ -248,8 +276,10 @@ onMounted(() => {
               next.title
             }}</NuxtLink>
           </h2>
+          <!-- Beside a poster the description is left out, so the text column
+               stays no taller than the artwork. -->
           <p
-            v-if="next.description"
+            v-if="next.description && !nextPoster"
             class="mb-6 max-w-[46ch] text-base text-paper-600 sm:text-lg"
           >
             {{ next.description }}
@@ -370,6 +400,8 @@ onMounted(() => {
               :venue="concert.venue"
               :image="heroImage(concert)?.src"
               :image-alt="heroImage(concert)?.description"
+              :poster="concert.poster?.src"
+              :poster-alt="concert.poster?.description"
               :slug="concert.path"
               :ticket-url="concert.ticketUrl"
               :ticket-provider="concert.ticketProvider"
@@ -391,7 +423,7 @@ onMounted(() => {
         class="py-20 text-center lg:py-28"
       >
         <h1
-          class="mx-auto max-w-2xl font-display text-3xl font-bold leading-[1.15] text-paper-900"
+          class="mx-auto max-w-2xl font-serif text-3xl font-normal tracking-normal leading-[1.15] text-paper-900"
         >
           The next programme is being prepared.
         </h1>

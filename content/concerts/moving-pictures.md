@@ -24,6 +24,9 @@ performances:
     venue: Harcourt United Church, Guelph
     ticketUrl: https://ticketscene.ca/events/63827/
     ticketProvider: Ticketscene
+poster:
+  src: /images/posters/moving-pictures.png
+  description: "Poster for Moving Pictures: a detail of dancing figures from Botticelli's Primavera."
 series: Baroque & Beyond
 venue: St. Matthews Centre, Kitchener
 ---

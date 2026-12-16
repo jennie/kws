@@ -21,7 +21,7 @@ useSeoMeta({
     <AboutSubNav />
     <article
       v-if="page"
-      class="prose dark:prose-invert text-base mb-12 max-w-reading [&_h1]:text-3xl"
+      class="prose dark:prose-invert text-base mb-12 max-w-reading [&_h1]:text-3xl [&_h1]:font-normal [&_h1]:tracking-normal"
     >
       <ContentRenderer :value="page" />
     </article>

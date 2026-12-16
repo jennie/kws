@@ -288,7 +288,7 @@ const hasErrors = computed(() => errorList.value.length > 0 || !!submitError.val
 <template>
   <div class="mx-auto max-w-shell px-6 py-12 lg:px-10">
     <h1
-      class="font-display text-3xl font-bold text-paper-900"
+      class="font-serif text-3xl font-normal tracking-normal text-paper-900"
     >
       Add a community event
     </h1>

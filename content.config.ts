@@ -15,6 +15,14 @@ export default defineContentConfig({
           credit: z.string().optional()
         })).min(1),
         description: z.string(),
+        // The concert's poster from the KWS design team (1512 x 907). When set,
+        // the home page shows it whole, in place of the first photo, on the
+        // concert's card and in the lead block. It is never cropped, because
+        // the title, date and venue are part of the artwork.
+        poster: z.object({
+          src: z.string(),
+          description: z.string().optional()
+        }).optional(),
         // One or two paragraphs about the concert, shown under the hero and
         // above the performers. Separate from `description`, which stays short
         // because it is also the search and social preview text. Paragraphs
