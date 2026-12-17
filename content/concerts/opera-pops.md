@@ -22,8 +22,24 @@ series: Pops
 ticketProvider: Ticketscene
 ticketUrl: https://ticketscene.ca/events/62424/
 venue: St. Matthews Centre, Kitchener
+longDescription: 'Celebrate the start of spring by immersing yourself in the world of Opera Pops. Emerging Canadian conductor Monica Chen joins the KW Symphony and soloists Angelo Moretti, Tenor and Elena Howard-Scott, Soprano to bring the emotion and drama of opera to life. From the lush melodies of Puccini''s La bohème and the nuanced emotion of Mozart''s operas, to the heartbreak of Verdi''s La Traviata and Gounod''s Roméo et Juliette, experience catharsis and connection with many of your favourite opera standards. '
+performances: []
 ---
 
 ## Programme
 
-Repertoire to be confirmed.
+- Overture to La Cenerentola - Rossini
+- "In uomini, in soldati" from Così fan tutte - Mozart
+- "Il mio tesoro intanto" from Don Giovanni - Mozart
+- Crisantemi - Puccini
+- "Quando m'en vo' " from La bohème - Puccini
+- "Che gelida manina" from La bohème - Puccini
+- "O soave fanciulla" from La bohème - Puccini
+- Prelude to Act 1 of La Traviata - Verdi
+- "Lunge da lei" from La Traviata - Verdi
+- "Sempre libera" from La Traviata - Verdi
+- "Un di felice, eterea" from La Traviata - Verdi
+- Suite No. 1 from Carmen - Bizet
+- "L'Amour!... Ah! lève-toi, soleil!" from Roméo et Juliette - Gounod
+- "Ah, je veux vivre" from Roméo et Juliette - Gounod
+- "Ange adorable" from Roméo et Juliette - Gounod
