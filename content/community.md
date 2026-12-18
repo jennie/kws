@@ -12,6 +12,6 @@ These are opportunities to not simply bring music to people, but also to listen,
 
 In the 2025-2026 season, KWS musicians participated in more than 50 Learning & Community Engagement activities. We look forward to continuing to build on that work.
 
-Are you interested in collaborating? We'd love to hear from you. Reach out to Ian, our Learning & Community Engagement Coordinator (<community.engagement@kwsymphony.com>), who can answer your questions, explore possibilities with you, and help get the ball rolling.
+Are you interested in collaborating? We'd love to hear from you. Reach out to Ian, our Learning & Community Engagement Coordinator ([community.engagement@kwsymphony.com](mailto:community.engagement@kwsymphony.com)), who can answer your questions, explore possibilities with you, and help get the ball rolling.
 
 We look forward to meeting you where you are.
