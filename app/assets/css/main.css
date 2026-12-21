@@ -239,3 +239,9 @@ body.kws-no-studio-editor {
   margin-left: 0 !important;
   transition: none !important;
 }
+
+/* Newsletter dialog in the header. The native <dialog> handles focus,
+   Escape and the inert page behind it. */
+.kws-newsletter-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}

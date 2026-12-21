@@ -7,8 +7,33 @@ const links = [
   { label: 'Contact', to: '/contact' }
 ]
 
-// Newsletter sign-up, on every page (design guidelines, December 2026).
+// Newsletter sign-up, on every page (design guidelines, December 2026). The
+// button opens the sign-up form in a dialog, so visitors stay on the site.
+// Without JavaScript it is a plain link to the Mailchimp sign-up page.
 const newsletterUrl = 'https://kwsymphony.us8.list-manage.com/subscribe?u=1135719e20fe09076414f20d6&id=bf756c6648'
+const newsletterDialog = ref<HTMLDialogElement | null>(null)
+const newsletterForm = ref<{ focus: () => void } | null>(null)
+
+function openNewsletter() {
+  const dialog = newsletterDialog.value
+  if (!dialog || typeof dialog.showModal !== 'function') {
+    window.location.assign(newsletterUrl)
+    return
+  }
+  open.value = false
+  dialog.showModal()
+  nextTick(() => newsletterForm.value?.focus())
+}
+
+function closeNewsletter() {
+  newsletterDialog.value?.close()
+}
+
+// A click on the backdrop lands on the dialog element itself; clicks on the
+// panel land on its children.
+function onDialogClick(event: MouseEvent) {
+  if (event.target === newsletterDialog.value) closeNewsletter()
+}
 
 const route = useRoute()
 const open = ref(false)
@@ -78,7 +103,9 @@ watch(() => route.path, () => { open.value = false })
 
       <a
         :href="newsletterUrl"
+        aria-haspopup="dialog"
         class="ml-auto inline-flex min-h-11 items-center whitespace-nowrap border-2 border-paper-900 px-4 py-1.5 text-base font-semibold text-paper-900 no-underline transition-colors hover:bg-paper-900 hover:text-paper-50 min-[880px]:ml-0"
+        @click.prevent="openNewsletter"
       >
         Newsletter
       </a>
@@ -122,5 +149,32 @@ watch(() => route.path, () => { open.value = false })
         <p>c/o Catalyst Commons, 210-137 Glasgow St, Office# 315, Kitchener, ON N2G&nbsp;4X8</p>
       </div>
     </div>
+
+    <dialog
+      ref="newsletterDialog"
+      class="kws-newsletter-dialog m-auto w-[calc(100%-2rem)] max-w-lg border-2 border-paper-900 bg-paper-50 p-0 text-paper-800"
+      aria-labelledby="newsletter-dialog-title"
+      @click="onDialogClick"
+    >
+      <div class="relative space-y-3 p-6 sm:p-8">
+        <button
+          type="button"
+          class="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center text-paper-900"
+          @click="closeNewsletter"
+        >
+          <span class="sr-only">Close</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <h2 id="newsletter-dialog-title" class="pr-10 text-2xl font-bold text-paper-900">
+          Newsletter
+        </h2>
+        <p class="text-base text-paper-700">
+          Subscribe for season announcements and concert reminders.
+        </p>
+        <NewsletterForm ref="newsletterForm" />
+      </div>
+    </dialog>
   </header>
 </template>
