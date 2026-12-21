@@ -24,6 +24,8 @@ performances:
     venue: Harcourt United Church, Guelph
     ticketUrl: https://ticketscene.ca/events/62435/
     ticketProvider: Ticketscene
+poster:
+  src: /images/posters/shift-change-turn.png
 seo:
   title: Shift, Change, Turn
   description: Léa Moisan-Perrier joins the KWS for a programme featuring classical and contemporary works that challenge and inspire.
