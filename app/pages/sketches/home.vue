@@ -163,7 +163,6 @@ const PANELS = computed(() => [
     action: "Meet the orchestra",
     image: "/images/orchestra/kws-ensemble.jpg",
     imageAlt: "The KWS on stage",
-    credit: "Dahlia Katz",
   },
   {
     title: "Learning & community engagement",
