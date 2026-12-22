@@ -8,8 +8,9 @@ import CurrentHome from "../index.vue";
 //   ?option=now     the live home page itself, with its clock frozen
 //   ?option=season  the whole season stays; upcoming first, performed after
 //   ?option=list    a short list plus sections that don't thin out
-// Both options carry the newsletter and donation band and link to the past
-// concerts archive (/sketches/past).
+//   ?option=banners standing panels that move up as concerts drop off
+// Season and list carry the newsletter and donation band and link to the past
+// concerts archive (/sketches/past). Placeholder copy is lorem ipsum.
 useSeoMeta({ robots: "noindex, nofollow", title: "Home page sketch" });
 
 const route = useRoute();
@@ -133,6 +134,72 @@ function cardProps(c: Concert) {
     performances: upcomingPerformances(c.performances, now.value),
   };
 }
+// Banners: the grid under the lead always holds at least two full rows of
+// three. Concerts come first and the standing panels take whatever is left, so
+// they rise as the season thins. Text is the site's own copy.
+const { data: musicians } = await useAsyncData("sketch-musicians", () =>
+  queryCollection("musicians").all(),
+);
+// Picked once per visit on the server, so the page doesn't change on load.
+const pick = useState("sketch-musician", () => Math.random());
+const musician = computed(() => {
+  const list = musicians.value ?? [];
+  return list[Math.floor(pick.value * list.length)];
+});
+const LOREM =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+const PANELS = computed(() => [
+  {
+    title: "Support the KWS",
+    text: "Support the Kitchener-Waterloo Symphony with a tax-deductible donation through Canada Helps.",
+    to: "/donate",
+    action: "Donate",
+    tone: "dark" as const,
+  },
+  {
+    title: "Meet the musicians",
+    text: "The musicians of the Kitchener-Waterloo Symphony, by section and instrument.",
+    to: "/about/orchestra",
+    action: "Meet the orchestra",
+    image: "/images/orchestra/kws-ensemble.jpg",
+    imageAlt: "The KWS on stage",
+    credit: "Dahlia Katz",
+  },
+  {
+    title: "Learning & community engagement",
+    text: "The KWS brings musicians into schools, libraries, festivals, and community spaces across Waterloo Region.",
+    to: "/community",
+    action: "Community events",
+    image: "/images/lce/2027-02-02-pub-series-brass.jpg",
+    imageAlt: "The KWS brass quintet playing to a full room at Arabella Park",
+    credit: "Sarah Willoughby Photography",
+  },
+  {
+    title: musician.value?.name ?? "",
+    eyebrow: [musician.value?.chair, musician.value?.instrument].filter(Boolean).join(", "),
+    text: LOREM,
+    to: "/about/orchestra",
+    action: "Meet the orchestra",
+  },
+  {
+    title: "Newsletter",
+    text: "Subscribe for season announcements and concert reminders.",
+    to: newsletterUrl,
+    action: "Subscribe",
+    tone: "dark" as const,
+  },
+  {
+    title: "About the KWS",
+    text: "Meet the musicians, board, and staff of the Kitchener-Waterloo Symphony.",
+    to: "/about",
+    action: "About us",
+  },
+]);
+const panels = computed(() => {
+  const n = rest.value.length;
+  const cells = Math.max(6, Math.ceil((n + 1) / 3) * 3);
+  return PANELS.value.slice(0, cells - n);
+});
 const showsLeft = (c: Concert) => upcomingPerformances(c.performances, now.value);
 const seriesId = (series: string) =>
   "series-" + series.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -186,7 +253,21 @@ const cities = (c: Concert) =>
         </div>
       </section>
 
-      <!-- Season over (both options): takes the lead's place -->
+      <!-- Season over, banners: the closing letter takes the lead's place -->
+      <section v-else-if="option === 'banners'" class="mb-10 grid gap-8 border border-paper-900 p-6 sm:p-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14 lg:p-12">
+        <div>
+          <span class="kws-eyebrow kws-eyebrow--ink mb-4 block">{{ seasonLabel }} season</span>
+          <h2 class="font-serif text-4xl font-normal text-paper-900">A letter from Jason Doell</h2>
+          <p class="mt-3 text-base text-paper-600">Executive Director</p>
+        </div>
+        <div class="max-w-[60ch] space-y-4 text-lg text-paper-700">
+          <p>{{ LOREM }}</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+      </section>
+
+      <!-- Season over (season and list): takes the lead's place -->
       <section v-else class="mb-10 grid gap-8 border border-paper-900 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:p-12">
         <div>
           <span class="kws-eyebrow kws-eyebrow--ink mb-4 block">{{ seasonLabel }} season</span>
@@ -226,6 +307,18 @@ const cities = (c: Concert) =>
         </div>
         <div class="h-14" />
       </template>
+
+      <!-- BANNERS: concerts first, standing panels fill the rest -->
+      <section v-else-if="option === 'banners'" class="pb-16">
+        <div v-if="rest.length" class="mb-6 flex flex-col gap-1 border-b-2 border-paper-900 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h2 class="font-sans text-2xl font-bold text-paper-900">Still to come this season</h2>
+          <span class="kws-eyebrow sm:whitespace-nowrap">{{ numberWord(rest.length) }} concert{{ rest.length === 1 ? "" : "s" }}</span>
+        </div>
+        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <ConcertCard v-for="c in rest" :key="c.path" v-bind="cardProps(c)" />
+          <SketchPanel v-for="p in panels" :key="p.title" v-bind="p" />
+        </div>
+      </section>
 
       <!-- LIST: short list plus standing sections -->
       <template v-else-if="option === 'list'">
@@ -306,6 +399,6 @@ const cities = (c: Concert) =>
       </div>
     </div>
 
-    <SketchCtaBand />
+    <SketchCtaBand v-if="option !== 'banners'" />
   </div>
 </template>
