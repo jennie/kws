@@ -61,10 +61,11 @@ const seasonLabel = computed(() =>
 
 // The season total, so concerts already played still count once they've
 // happened; only the list below is limited to what's upcoming.
+// `||`, not `??`: Studio saves a single-date concert with an empty list.
 const performanceCount = computed(() =>
   (concerts.value ?? [])
     .filter((c) => seasonStartYear(c.date) === seasonStart.value)
-    .reduce((sum, c) => sum + (c.performances?.length ?? 1), 0),
+    .reduce((sum, c) => sum + (c.performances?.length || 1), 0),
 );
 
 const SERIES_ORDER = ["Masterworks", "Pops", "Baroque & Beyond", "Family"];

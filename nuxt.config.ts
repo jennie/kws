@@ -113,6 +113,9 @@ export default defineNuxtConfig({
     // stops crawling but doesn't deindex a URL someone already knows). Access
     // is enforced by the API, not by the URL being unlisted.
     "/lce-entry": { robots: false },
+    // Home page sketches for client review: unlinked, kept out of the sitemap,
+    // and rendered per request because they read ?option and ?asof.
+    "/sketches/**": { robots: false, prerender: false },
     // Top-level pages.
     "/home": { redirect: { to: "/", statusCode: 301 }, prerender: false },
     "/allconcerts": { redirect: { to: "/", statusCode: 301 }, prerender: false },
