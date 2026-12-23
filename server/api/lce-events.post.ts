@@ -63,9 +63,11 @@ function slugify(title: string) {
  * fails the plain test is still valid YAML, just noisier.
  */
 // Plain scalars that a YAML 1.1 parser reads back as something other than the
-// string that was written: sexagesimals (19:30 is the integer 1170), and the
-// long-form booleans and nulls. Every one of these has to be quoted.
-const YAML_NOT_A_STRING = /^([-+]?[0-9][0-9_]*(:[0-5]?[0-9])+|y|n|yes|no|on|off|true|false|null|~)$/i
+// string that was written: sexagesimals (19:30 is the integer 1170), dates, and
+// the long-form booleans and nulls. Every one of these has to be quoted. An
+// unquoted date also makes Studio (1.8+) report a conflict on the entry and
+// refuse to edit it, because it compares a Date with the site's string.
+const YAML_NOT_A_STRING = /^([-+]?[0-9][0-9_]*(:[0-5]?[0-9])+|[0-9]{4}-[0-9]{2}-[0-9]{2}|y|n|yes|no|on|off|true|false|null|~)$/i
 
 function yamlScalar(value: string) {
   // Leading "/" is allowed so image paths serialize bare, the way the existing
